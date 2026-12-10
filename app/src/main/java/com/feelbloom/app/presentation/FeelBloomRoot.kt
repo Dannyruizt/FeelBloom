@@ -1,4 +1,4 @@
-package com.feelbloom.app.ui
+package com.feelbloom.app.presentation
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -37,16 +37,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.feelbloom.app.model.EmotionCatalog
-import com.feelbloom.app.ui.components.FeelTopBar
-import com.feelbloom.app.ui.screens.HistoryActions
-import com.feelbloom.app.ui.screens.HistoryScreen
-import com.feelbloom.app.ui.screens.HomeActions
-import com.feelbloom.app.ui.screens.HomeScreen
-import com.feelbloom.app.ui.screens.StatsActions
-import com.feelbloom.app.ui.screens.StatsScreen
-import com.feelbloom.app.ui.theme.FeelColors
-import com.feelbloom.app.ui.util.Formatting
+import com.feelbloom.app.domain.model.EmotionCatalog
+import com.feelbloom.app.presentation.components.FeelTopBar
+import com.feelbloom.app.presentation.screens.HistoryActions
+import com.feelbloom.app.presentation.screens.HistoryScreen
+import com.feelbloom.app.presentation.screens.HomeActions
+import com.feelbloom.app.presentation.screens.HomeScreen
+import com.feelbloom.app.presentation.screens.StatsActions
+import com.feelbloom.app.presentation.screens.StatsScreen
+import com.feelbloom.app.presentation.theme.FeelColors
+import com.feelbloom.app.presentation.util.Formatting
 import kotlinx.coroutines.launch
 
 /** Secciones principales (RF-13). */

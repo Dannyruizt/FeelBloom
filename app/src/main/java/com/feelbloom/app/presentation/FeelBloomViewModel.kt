@@ -1,17 +1,18 @@
-package com.feelbloom.app.ui
+package com.feelbloom.app.presentation
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.feelbloom.app.data.EmotionRepository
-import com.feelbloom.app.domain.Period
-import com.feelbloom.app.domain.RecordFilter
-import com.feelbloom.app.domain.StatsCalculator
-import com.feelbloom.app.domain.WeekComparison
-import com.feelbloom.app.model.EmotionCatalog
-import com.feelbloom.app.model.EmotionRecord
+import com.feelbloom.app.domain.stats.Period
+import com.feelbloom.app.domain.stats.RecordFilter
+import com.feelbloom.app.domain.stats.StatsCalculator
+import com.feelbloom.app.domain.stats.WeekComparison
+import com.feelbloom.app.domain.model.EmotionCatalog
+import com.feelbloom.app.domain.model.EmotionRecord
+import com.feelbloom.app.domain.usecase.AddEmotionRecordUseCase
+import com.feelbloom.app.domain.usecase.DeleteEmotionRecordUseCase
+import com.feelbloom.app.domain.usecase.ObserveEmotionRecordsUseCase
+import com.feelbloom.app.domain.usecase.UpdateEmotionRecordUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,20 +23,27 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.Clock
 import java.time.Instant
 import java.time.YearMonth
 import java.time.ZoneId
 import java.util.UUID
+import javax.inject.Inject
 
 /**
  * Gestiona el estado de presentación y procesa los eventos de la UI (sección 7.2).
- * Nunca toca DataStore directamente: todo pasa por el [EmotionRepository].
+ * Solo depende de casos de uso: no sabe dónde ni cómo se guardan los registros.
  */
-class FeelBloomViewModel(
-    private val repository: EmotionRepository,
-    private val clock: () -> Long = { System.currentTimeMillis() },
-    private val zone: ZoneId = ZoneId.systemDefault(),
+@HiltViewModel
+class FeelBloomViewModel @Inject constructor(
+    observeRecords: ObserveEmotionRecordsUseCase,
+    private val addRecord: AddEmotionRecordUseCase,
+    private val updateRecord: UpdateEmotionRecordUseCase,
+    private val deleteRecord: DeleteEmotionRecordUseCase,
+    private val clock: Clock,
 ) : ViewModel() {
+
+    private val zone: ZoneId = clock.zone
 
     /** Estado que no viene del almacenamiento. */
     private data class Local(
@@ -60,7 +68,7 @@ class FeelBloomViewModel(
     private var messageJob: Job? = null
 
     val uiState: StateFlow<FeelBloomUiState> =
-        combine(repository.records, local) { records, l -> buildState(records, l) }
+        combine(observeRecords(), local) { records, l -> buildState(records, l) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FeelBloomUiState())
 
     // ---------- Formulario de registro / edición ----------
@@ -131,14 +139,14 @@ class FeelBloomViewModel(
                 val record = EmotionRecord(
                     id = UUID.randomUUID().toString(),
                     emotionId = emotionId,
-                    timestamp = clock(), // fecha automática con hora local (RN-04)
+                    timestamp = clock.millis(), // fecha automática con hora local (RN-04)
                     note = noteText,
                 )
-                viewModelScope.launch { repository.add(record) }
+                viewModelScope.launch { addRecord(record) }
                 showMessage("Tu emoción ha sido registrada <3")
             }
             is FormMode.Editing -> {
-                viewModelScope.launch { repository.update(mode.recordId, emotionId, noteText) }
+                viewModelScope.launch { updateRecord(mode.recordId, emotionId, noteText) }
                 showMessage("Se ha editado correctamente <3")
             }
             else -> Unit
@@ -165,7 +173,7 @@ class FeelBloomViewModel(
         val editingThis = (local.value.form.mode as? FormMode.Editing)?.recordId == id
         local.update { it.copy(pendingDeleteId = null, detailRecordId = null) }
         if (editingThis) closeForm()
-        viewModelScope.launch { repository.delete(id) }
+        viewModelScope.launch { deleteRecord(id) }
         showMessage("Se ha eliminado correctamente <3")
     }
 
@@ -198,7 +206,7 @@ class FeelBloomViewModel(
         return if (next.isAfter(currentMonth())) month else next
     }
 
-    private fun currentMonth(): YearMonth = YearMonth.from(Instant.ofEpochMilli(clock()).atZone(zone))
+    private fun currentMonth(): YearMonth = YearMonth.from(Instant.ofEpochMilli(clock.millis()).atZone(zone))
 
     private fun showMessage(text: String) {
         messageJob?.cancel()
@@ -210,7 +218,7 @@ class FeelBloomViewModel(
     }
 
     private fun buildState(records: List<EmotionRecord>, l: Local): FeelBloomUiState {
-        val now = clock()
+        val now = clock.millis()
         val sorted = records.sortedByDescending { it.timestamp } // más reciente primero (RF-05)
 
         val historyRecords = RecordFilter.filter(sorted, l.historyPeriod, l.historyMonth, now, zone)
@@ -247,9 +255,5 @@ class FeelBloomViewModel(
         const val MAX_NOTE_LENGTH = 280
         private const val RECENT_COUNT = 3
         private const val MESSAGE_DURATION_MS = 3_000L
-
-        fun factory(repository: EmotionRepository): ViewModelProvider.Factory = viewModelFactory {
-            initializer { FeelBloomViewModel(repository) }
-        }
     }
 }

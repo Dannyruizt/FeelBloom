@@ -1,33 +1,26 @@
-package com.feelbloom.app.data
+package com.feelbloom.app.data.repository
 
-import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
-import com.feelbloom.app.model.EmotionRecord
+import com.feelbloom.app.data.local.RecordJson
+import com.feelbloom.app.domain.model.EmotionRecord
+import com.feelbloom.app.domain.repository.EmotionRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import java.io.IOException
+import javax.inject.Inject
+import javax.inject.Singleton
 
-/** Punto único de acceso a los registros (sección 7.3). La UI nunca toca DataStore. */
-interface EmotionRepository {
-    val records: Flow<List<EmotionRecord>>
-
-    suspend fun add(record: EmotionRecord)
-
-    /** Cambia emoción y nota conservando id y fecha originales (RF-06). */
-    suspend fun update(id: String, emotionId: String, note: String)
-
-    suspend fun delete(id: String)
-}
-
-val Context.feelBloomDataStore: DataStore<Preferences> by preferencesDataStore(name = "feelbloom")
-
-class DataStoreEmotionRepository(
+/**
+ * Implementación local de la versión 1.0: los registros viven en DataStore como un JSON.
+ * Se reemplaza por la implementación con API + Room al conectar P1 con el backend.
+ */
+@Singleton
+class DataStoreEmotionRepository @Inject constructor(
     private val store: DataStore<Preferences>,
 ) : EmotionRepository {
 

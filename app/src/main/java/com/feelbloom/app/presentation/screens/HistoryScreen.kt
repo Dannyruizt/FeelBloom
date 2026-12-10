@@ -1,4 +1,4 @@
-package com.feelbloom.app.ui.screens
+package com.feelbloom.app.presentation.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -21,17 +21,17 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.feelbloom.app.domain.Period
-import com.feelbloom.app.model.EmotionCatalog
-import com.feelbloom.app.model.EmotionRecord
-import com.feelbloom.app.ui.FeelBloomUiState
-import com.feelbloom.app.ui.components.EmotionTile
-import com.feelbloom.app.ui.components.PeriodSelector
-import com.feelbloom.app.ui.components.PillButton
-import com.feelbloom.app.ui.components.TileGrid
-import com.feelbloom.app.ui.components.color
-import com.feelbloom.app.ui.theme.FeelColors
-import com.feelbloom.app.ui.util.Formatting
+import com.feelbloom.app.domain.stats.Period
+import com.feelbloom.app.domain.model.EmotionCatalog
+import com.feelbloom.app.domain.model.EmotionRecord
+import com.feelbloom.app.presentation.FeelBloomUiState
+import com.feelbloom.app.presentation.components.EmotionTile
+import com.feelbloom.app.presentation.components.PeriodSelector
+import com.feelbloom.app.presentation.components.PillButton
+import com.feelbloom.app.presentation.components.TileGrid
+import com.feelbloom.app.presentation.components.color
+import com.feelbloom.app.presentation.theme.FeelColors
+import com.feelbloom.app.presentation.util.Formatting
 import androidx.compose.ui.text.font.FontWeight
 
 class HistoryActions(

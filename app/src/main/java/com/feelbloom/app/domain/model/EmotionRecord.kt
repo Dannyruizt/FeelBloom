@@ -1,4 +1,4 @@
-package com.feelbloom.app.model
+package com.feelbloom.app.domain.model
 
 /**
  * Registro emocional (sección 6.1). Cada entrada es independiente (RN-01)

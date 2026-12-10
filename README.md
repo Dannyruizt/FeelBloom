@@ -1,42 +1,52 @@
 # FeelBloom
 
-Aplicación Android para registrar emociones diarias y ver con qué frecuencia aparece cada una.
-No analiza ni interpreta nada: solo registra, cuenta y calcula porcentajes. Todo se guarda en el dispositivo.
+FeelBloom 2.0 conecta a pacientes que llevan un registro emocional con el profesional que los acompaña.
+La app solo registra, cuenta y calcula porcentajes: no analiza ni diagnostica (RN-08).
 
-**Stack:** Kotlin · Jetpack Compose (Material 3) · MVVM + `StateFlow` · Preferences DataStore · minSdk 26 (Android 8).
-Sin Room, SQLite, servicios web ni permisos.
+El repositorio tiene dos partes:
+
+- `app/`: la aplicación Android.
+- `backend/`: la API REST en Django (ver `backend/README.md`).
+
+**Stack de la app:** Kotlin · Jetpack Compose (Material 3) · MVVM + Clean Architecture · Hilt ·
+Retrofit 3 + kotlinx.serialization + OkHttp · DataStore · Version Catalog · minSdk 26 (Android 8).
 
 ## Cómo abrirla
 
-1. Abre la carpeta `FeelBloom` con **Android Studio** (Ladybug o más reciente) y espera la sincronización de Gradle.
-2. Usa JDK 17 (el que trae Android Studio sirve).
-3. Ejecuta `app` en un emulador o dispositivo con Android 8 o superior.
-4. Pruebas unitarias: `./gradlew test`.
+1. Abre la carpeta `FeelBloom` con **Android Studio** y espera la sincronización de Gradle.
+2. Gradle usa el JDK 21 definido en `gradle/gradle-daemon-jvm.properties`.
+3. Para hablar con la API local, arráncala con `python manage.py runserver 0.0.0.0:8000`;
+   en modo debug la app la busca en `http://10.0.2.2:8000/api/` (tu computadora vista desde el emulador).
+4. Ejecuta `app` en un emulador o dispositivo con Android 8 o superior.
+5. Pruebas unitarias: `./gradlew test`.
 
 > Si Gradle avisa de que `compileSdk 35` no está probado con AGP 8.5.2, es solo una advertencia.
-> Para quitarla agrega `android.suppressUnsupportedCompileSdk=35` a `gradle.properties` o sube AGP a 8.7+.
 
-## Estructura (MVVM)
+## Estructura (Clean Architecture + MVVM)
 
 ```
 app/src/main/java/com/feelbloom/app/
-├── FeelBloomApp.kt · MainActivity.kt
-├── model/    Emotion (catálogo de 8 emociones) · EmotionRecord
-├── data/     EmotionRepository (interfaz) · DataStoreEmotionRepository · RecordJson
-├── domain/   Period · RecordFilter · StatsCalculator · WeekComparison   (lógica pura, con pruebas)
-└── ui/
-    ├── FeelBloomViewModel · FeelBloomUiState   estado expuesto con StateFlow
+├── FeelBloomApp.kt (@HiltAndroidApp) · MainActivity.kt (@AndroidEntryPoint)
+├── domain/
+│   ├── model/        Emotion + EmotionCatalog (8 emociones) · EmotionRecord
+│   ├── repository/   EmotionRepository (interfaz)
+│   ├── usecase/      Observe / Add / Update / DeleteEmotionRecordUseCase
+│   └── stats/        Period · RecordFilter · StatsCalculator · WeekComparison (lógica pura, con pruebas)
+├── data/
+│   ├── local/        RecordJson
+│   └── repository/   DataStoreEmotionRepository (implementa EmotionRepository)
+├── di/               StorageModule · RepositoryModule · NetworkModule (Retrofit, OkHttp, Json)
+└── presentation/
+    ├── FeelBloomViewModel · FeelBloomUiState   estado inmutable expuesto con StateFlow
     ├── FeelBloomRoot       menú lateral, navegación y diálogos
     ├── screens/            Home · History · Stats
     ├── components/         tarjetas, botones, selector de periodo…
     └── theme/              paleta pastel de Figma + fuente Inika
 ```
 
-Flujo: pantalla → evento al `FeelBloomViewModel` → `EmotionRepository` → DataStore → el `Flow` de registros
-actualiza el `StateFlow` → Compose recompone. La UI nunca toca DataStore.
-
-Los registros se guardan como un arreglo JSON en una sola preferencia (`RecordJson`, con `org.json` de Android,
-sin dependencias nuevas).
+Flujo: pantalla → evento al `FeelBloomViewModel` → caso de uso → `EmotionRepository` (interfaz en `domain`)
+→ implementación en `data` → el `Flow` de registros actualiza el `StateFlow` → Compose recompone.
+El ViewModel solo conoce casos de uso, y Hilt provee todas las dependencias desde `di/`.
 
 ## Dónde está cada requerimiento
 
@@ -52,11 +62,11 @@ sin dependencias nuevas).
 | RF-09/10 Estadísticas | `StatsCalculator`, `StatsScreen` |
 | RF-11/12 Actualización y persistencia | `Flow` de DataStore → `StateFlow` |
 | RF-13 Navegación | menú lateral en `FeelBloomRoot` |
-| RNF-09 Privacidad | sin permisos ni red, `allowBackup=false` |
+| RNF-09 Privacidad | HTTPS obligatorio salvo la API local (`network_security_config.xml`), `allowBackup=false` |
 
 ## Decisiones frente al prototipo de Figma
 
-- **Texto de los botones oscuro** Se cambia en `FeelColors.OnButton` (`ui/theme/Theme.kt`).
+- **Texto de los botones oscuro** Se cambia en `FeelColors.OnButton` (`presentation/theme/Theme.kt`).
 - **Botones y chips de 36 dp** de alto (en Figma 22 dp) para tener un área táctil razonable.
 - **Eliminar:** Aquí se elimina desde el formulario de edición (botón *Eliminar*) o tocando un registro del Historial.
 - **Registros de días anteriores:** se editan o eliminan tocándolos en el Historial; "Editar registro" en Inicio

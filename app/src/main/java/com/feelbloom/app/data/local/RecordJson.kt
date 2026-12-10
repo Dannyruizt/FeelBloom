@@ -1,6 +1,6 @@
-package com.feelbloom.app.data
+package com.feelbloom.app.data.local
 
-import com.feelbloom.app.model.EmotionRecord
+import com.feelbloom.app.domain.model.EmotionRecord
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject

@@ -1,6 +1,6 @@
-package com.feelbloom.app.domain
+package com.feelbloom.app.domain.stats
 
-import com.feelbloom.app.model.EmotionRecord
+import com.feelbloom.app.domain.model.EmotionRecord
 import java.time.Instant
 import java.time.ZoneId
 

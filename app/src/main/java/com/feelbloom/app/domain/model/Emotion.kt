@@ -1,4 +1,4 @@
-package com.feelbloom.app.model
+package com.feelbloom.app.domain.model
 
 /**
  * Emoción del catálogo predefinido (sección 6.2 de los requerimientos).

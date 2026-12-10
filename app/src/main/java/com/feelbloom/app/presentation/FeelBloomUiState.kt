@@ -1,9 +1,9 @@
-package com.feelbloom.app.ui
+package com.feelbloom.app.presentation
 
-import com.feelbloom.app.domain.EmotionStat
-import com.feelbloom.app.domain.Period
-import com.feelbloom.app.model.Emotion
-import com.feelbloom.app.model.EmotionRecord
+import com.feelbloom.app.domain.stats.EmotionStat
+import com.feelbloom.app.domain.stats.Period
+import com.feelbloom.app.domain.model.Emotion
+import com.feelbloom.app.domain.model.EmotionRecord
 import java.time.YearMonth
 
 /** Qué muestra el panel de formulario de la pantalla de inicio. */

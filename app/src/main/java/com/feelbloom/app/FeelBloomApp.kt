@@ -1,12 +1,8 @@
 package com.feelbloom.app
 
 import android.app.Application
-import com.feelbloom.app.data.DataStoreEmotionRepository
-import com.feelbloom.app.data.EmotionRepository
-import com.feelbloom.app.data.feelBloomDataStore
+import dagger.hilt.android.HiltAndroidApp
 
-class FeelBloomApp : Application() {
-
-    /** Una única instancia del repositorio para toda la app. */
-    val repository: EmotionRepository by lazy { DataStoreEmotionRepository(feelBloomDataStore) }
-}
+/** Punto de entrada de Hilt: crea el contenedor de dependencias de toda la app. */
+@HiltAndroidApp
+class FeelBloomApp : Application()

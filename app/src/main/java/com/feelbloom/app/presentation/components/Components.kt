@@ -1,4 +1,4 @@
-package com.feelbloom.app.ui.components
+package com.feelbloom.app.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -39,11 +39,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.feelbloom.app.domain.Period
-import com.feelbloom.app.model.Emotion
-import com.feelbloom.app.ui.theme.FeelColors
-import com.feelbloom.app.ui.theme.Inika
-import com.feelbloom.app.ui.util.Formatting
+import com.feelbloom.app.domain.stats.Period
+import com.feelbloom.app.domain.model.Emotion
+import com.feelbloom.app.presentation.theme.FeelColors
+import com.feelbloom.app.presentation.theme.Inika
+import com.feelbloom.app.presentation.util.Formatting
 import java.time.YearMonth
 
 fun Emotion.color(): Color = Color(colorArgb)

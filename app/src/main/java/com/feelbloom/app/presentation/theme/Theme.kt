@@ -1,4 +1,4 @@
-package com.feelbloom.app.ui.theme
+package com.feelbloom.app.presentation.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle

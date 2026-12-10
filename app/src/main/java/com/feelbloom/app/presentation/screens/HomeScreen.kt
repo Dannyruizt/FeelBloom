@@ -1,4 +1,4 @@
-package com.feelbloom.app.ui.screens
+package com.feelbloom.app.presentation.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -19,18 +19,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.feelbloom.app.model.EmotionCatalog
-import com.feelbloom.app.ui.FeelBloomUiState
-import com.feelbloom.app.ui.FormMode
-import com.feelbloom.app.ui.FormState
-import com.feelbloom.app.ui.components.Banner
-import com.feelbloom.app.ui.components.EmotionPill
-import com.feelbloom.app.ui.components.EmotionTile
-import com.feelbloom.app.ui.components.NoteField
-import com.feelbloom.app.ui.components.PillButton
-import com.feelbloom.app.ui.components.color
-import com.feelbloom.app.ui.theme.FeelColors
-import com.feelbloom.app.ui.util.Formatting
+import com.feelbloom.app.domain.model.EmotionCatalog
+import com.feelbloom.app.presentation.FeelBloomUiState
+import com.feelbloom.app.presentation.FormMode
+import com.feelbloom.app.presentation.FormState
+import com.feelbloom.app.presentation.components.Banner
+import com.feelbloom.app.presentation.components.EmotionPill
+import com.feelbloom.app.presentation.components.EmotionTile
+import com.feelbloom.app.presentation.components.NoteField
+import com.feelbloom.app.presentation.components.PillButton
+import com.feelbloom.app.presentation.components.color
+import com.feelbloom.app.presentation.theme.FeelColors
+import com.feelbloom.app.presentation.util.Formatting
 
 class HomeActions(
     val onRegisterClick: () -> Unit,

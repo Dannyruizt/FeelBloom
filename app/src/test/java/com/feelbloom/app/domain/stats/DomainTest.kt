@@ -1,7 +1,7 @@
-package com.feelbloom.app.domain
+package com.feelbloom.app.domain.stats
 
-import com.feelbloom.app.data.RecordJson
-import com.feelbloom.app.model.EmotionRecord
+import com.feelbloom.app.data.local.RecordJson
+import com.feelbloom.app.domain.model.EmotionRecord
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

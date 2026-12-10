@@ -1,8 +1,8 @@
-package com.feelbloom.app.domain
+package com.feelbloom.app.domain.stats
 
-import com.feelbloom.app.model.Emotion
-import com.feelbloom.app.model.EmotionCatalog
-import com.feelbloom.app.model.EmotionRecord
+import com.feelbloom.app.domain.model.Emotion
+import com.feelbloom.app.domain.model.EmotionCatalog
+import com.feelbloom.app.domain.model.EmotionRecord
 
 data class EmotionStat(
     val emotion: Emotion,
