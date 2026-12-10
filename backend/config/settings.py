@@ -39,12 +39,12 @@ INSTALLED_APPS = [
     "rest_framework_simplejwt",
     "drf_spectacular",
     # FeelBloom
-    "apps.accounts",       # usuarios, roles, auth, users/me, devices
+    "apps.accounts",       # usuarios, roles, auth, users/me
     "apps.records",        # P1 · registro emocional
     "apps.links",          # P2 · invitaciones y vínculos
     "apps.activities",     # P3 · actividades de bienestar
     "apps.contact",        # Contáctame
-    "apps.notifications",  # envío de push con Firebase Admin SDK
+    "apps.notifications",  # dispositivos (devices) y envío de push
 ]
 
 MIDDLEWARE = [

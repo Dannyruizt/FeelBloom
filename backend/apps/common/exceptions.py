@@ -1,5 +1,7 @@
 """Formato único de errores para que la app los convierta en un resultado que la UI sabe mostrar."""
 
+from rest_framework import status
+from rest_framework.exceptions import APIException
 from rest_framework.views import exception_handler
 
 _CODES = {
@@ -40,3 +42,14 @@ def api_exception_handler(exc, context):
 
     response.data = {"error": error}
     return response
+
+
+class InvalidCredentials(APIException):
+    """
+    401 para un login fallido. Se usa en lugar de AuthenticationFailed porque las vistas
+    públicas (sin clases de autenticación) convertirían ese error en 403.
+    """
+
+    status_code = status.HTTP_401_UNAUTHORIZED
+    default_detail = "Correo o contraseña incorrectos."
+    default_code = "invalid_credentials"

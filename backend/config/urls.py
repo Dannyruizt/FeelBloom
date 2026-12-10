@@ -1,7 +1,9 @@
 from django.contrib import admin
 from django.http import JsonResponse
-from django.urls import path
+from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+
+from apps.accounts.urls import auth_urlpatterns, users_urlpatterns
 
 
 def health(_request):
@@ -15,8 +17,9 @@ urlpatterns = [
     # Documentación OpenAPI (rúbrica, ítem 4)
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="docs"),
-    # Las rutas de cada app se agregan aquí conforme se construyen:
-    # path("api/auth/", include("apps.accounts.urls")),
-    # path("api/records/", include("apps.records.urls")),
-    # ...
+    # Autenticación y usuario
+    path("api/auth/", include(auth_urlpatterns)),
+    path("api/users/", include(users_urlpatterns)),
+    path("api/devices/", include("apps.notifications.urls")),
+    # Siguientes: records (P1), invitations/links (P2), activities (P3), contact
 ]

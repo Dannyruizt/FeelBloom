@@ -12,6 +12,10 @@ class UserManager(BaseUserManager):
 
     use_in_migrations = True
 
+    def get_by_natural_key(self, email):
+        # El inicio de sesión no distingue mayúsculas en el correo.
+        return self.get(email__iexact=email)
+
     def _create_user(self, email, password, **extra):
         if not email:
             raise ValueError("El correo es obligatorio.")

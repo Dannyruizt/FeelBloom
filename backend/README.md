@@ -31,13 +31,26 @@ backend/
 ├── config/            settings, urls, wsgi
 └── apps/
     ├── common/        formato de errores y permisos por rol (IsPatient, IsProfessional)
-    ├── accounts/      usuario con rol, register/login, users/me, devices
+    ├── accounts/      usuario con rol, register/login, users/me
     ├── records/       P1 · registro emocional
     ├── links/         P2 · invitaciones y vínculos
     ├── activities/    P3 · actividades de bienestar
     ├── contact/       Contáctame
-    └── notifications/ envío de push con Firebase Admin SDK
+    └── notifications/ dispositivos (devices) y envío de push con Firebase
 ```
+
+## Endpoints disponibles
+
+| Método y ruta | Sesión | Para qué |
+| --- | --- | --- |
+| `POST /api/auth/register/` | No | Crear cuenta (`name`, `email`, `password`, `role`, `professional_license` si es profesional) |
+| `POST /api/auth/login/` | No | Iniciar sesión; devuelve `access`, `refresh` y `user` |
+| `POST /api/auth/refresh/` | No | Nuevo `access` a partir del `refresh` |
+| `GET /api/users/me/` | Sí | Datos del usuario dueño del token |
+| `POST /api/devices/` | Sí | Registrar el token FCM del teléfono al iniciar sesión |
+| `DELETE /api/devices/{token}/` | Sí | Desasociar el teléfono al cerrar sesión |
+
+Con sesión = encabezado `Authorization: Bearer <access>`.
 
 ## Formato de errores
 
