@@ -21,5 +21,7 @@ urlpatterns = [
     path("api/auth/", include(auth_urlpatterns)),
     path("api/users/", include(users_urlpatterns)),
     path("api/devices/", include("apps.notifications.urls")),
-    # Siguientes: records (P1), invitations/links (P2), activities (P3), contact
+    # P1 · Registro emocional
+    path("api/records/", include("apps.records.urls")),
+    # Siguientes: invitations/links (P2), activities (P3), contact
 ]

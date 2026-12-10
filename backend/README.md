@@ -49,6 +49,10 @@ backend/
 | `GET /api/users/me/` | Sí | Datos del usuario dueño del token |
 | `POST /api/devices/` | Sí | Registrar el token FCM del teléfono al iniciar sesión |
 | `DELETE /api/devices/{token}/` | Sí | Desasociar el teléfono al cerrar sesión |
+| `GET /api/records/?start=&end=` | Paciente | Mis registros, del más reciente al más antiguo; `start`/`end` opcionales (ISO 8601) |
+| `POST /api/records/` | Paciente | Registrar emoción (`emotion_id`; opcionales `id` UUID, `recorded_at`, `note`) |
+| `GET` · `PUT` · `PATCH` · `DELETE /api/records/{id}/` | Paciente | Consultar, editar (solo `emotion_id` y `note`) o eliminar un registro |
+| `GET /api/records/stats/?start=&end=` | Paciente | Cantidad y porcentaje por emoción en el periodo |
 
 Con sesión = encabezado `Authorization: Bearer <access>`.
 
